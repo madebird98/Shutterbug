@@ -3,7 +3,7 @@ plugins {
 	id 'maven-publish'
 }
 
-// the game version goes in the version and the jar's name: shutterbug-1.0+mc26.4.jar
+// the game version goes in the version and the jar's name: shutterbug-1.0.0+mc26.4.jar
 version = "${project.mod_version}+mc${project.minecraft_version}"
 group = project.maven_group
 
