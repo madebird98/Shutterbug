@@ -122,7 +122,7 @@ public final class ChatShot {
             };
             b.setTooltip(Tips.of("Save a picture of just the chat messages, cropped to the chat box. "
                     + "The button's place is in Settings > Screenshots." + keyHint));
-            b.setVisible(!pending);
+            b.visible = !pending;
             Screens.getWidgets(screen).add(b);
             button = b;
         });
@@ -184,13 +184,13 @@ public final class ChatShot {
         frames = 0;
         ticks = 0;
         found = false;
-        if (button != null) button.setVisible(false); // not in the picture, and no tooltip over it
+        if (button != null) button.visible = false; // not in the picture, and no tooltip over it
     }
 
     private static void finish() {
         pending = false;
         marked = false;
-        if (button != null) button.setVisible(true);
+        if (button != null) button.visible = true;
     }
 
     /** End of every client tick: gives up when the chat was closed first, or no frame came. */

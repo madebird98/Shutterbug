@@ -15,6 +15,18 @@ public class GameRendererMixin {
         if (BigCapture.hideHand || com.shutterbug.photo.PhotoMode.active()) ci.cancel();
     }
 
+    /**
+     * Photo mode's "Clouds: Off". The frame's copy of the cloud setting is what vanilla's cloud rendering and
+     * Better Clouds both check, so changing only that copy hides either kind of cloud without touching the
+     * saved Video Settings. (Better Clouds wraps Options.getCloudStatus itself; this wraps its result.)
+     */
+    @com.llamalad7.mixinextras.injector.ModifyExpressionValue(method = "extractOptions", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/Options;getCloudStatus()Lnet/minecraft/client/CloudStatus;"))
+    private net.minecraft.client.CloudStatus noCloudsInPhotoMode(net.minecraft.client.CloudStatus status) {
+        return com.shutterbug.photo.PhotoMode.hidesClouds() ? net.minecraft.client.CloudStatus.OFF : status;
+    }
+
+
     /** No block outline in photo mode: it belongs to where the player looks, not to the photo. */
     @Inject(method = "shouldRenderBlockOutline", at = @At("HEAD"), cancellable = true)
     private void noOutlineInPhotoMode(org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) {

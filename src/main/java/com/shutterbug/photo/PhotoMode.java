@@ -512,15 +512,15 @@ public final class PhotoMode {
     }
 
     static void setRoll(float degrees) {
-        roll = Math.clamp(degrees, -90f, 90f); // the tilt slider's range
+        roll = Mth.clamp(degrees, -90f, 90f); // the tilt slider's range
     }
 
     static void setFov(float degrees) {
-        fov = Math.clamp(degrees, MIN_FOV, MAX_FOV);
+        fov = Mth.clamp(degrees, MIN_FOV, MAX_FOV);
     }
 
     static void setOrthoWidth(float blocks) {
-        orthoWidth = Math.clamp(blocks, MIN_ORTHO, MAX_ORTHO);
+        orthoWidth = Mth.clamp(blocks, MIN_ORTHO, MAX_ORTHO);
     }
 
     private static ModConfig cfg() {
@@ -671,7 +671,7 @@ public final class PhotoMode {
             vx += (-forward * s - vx) * k;
             vy += (upDown * s - vy) * k;
             vz += ((isometric() ? 0 : side * s) - vz) * k;
-            orbitDist = Math.clamp(orbitDist + vx * dt, MIN_ORBIT, MAX_ORBIT);
+            orbitDist = Mth.clamp(orbitDist + vx * dt, MIN_ORBIT, MAX_ORBIT);
             if (motion == Motion.ORBIT) {
                 pivotY += vy * dt;
             } else {
@@ -759,13 +759,13 @@ public final class PhotoMode {
                 pivotX = c.x;
                 pivotY = c.y;
                 pivotZ = c.z;
-                orbitDist = Math.clamp(c.subtract(cam).dot(forward()), MIN_ORBIT, MAX_ORBIT);
+                orbitDist = Mth.clamp(c.subtract(cam).dot(forward()), MIN_ORBIT, MAX_ORBIT);
                 showStatus("Circling what is in the middle of the view", 2500);
             }
             case ORBIT_YOU, FACE_YOU -> {
                 orbitLift = 0;
                 Vec3 t = playerTarget(mc, 1f);
-                orbitDist = Math.clamp(t.distanceTo(cam), MIN_ORBIT, MAX_ORBIT);
+                orbitDist = Mth.clamp(t.distanceTo(cam), MIN_ORBIT, MAX_ORBIT);
                 if (!isometric()) aimAt(t);
                 showStatus(m == Motion.ORBIT_YOU ? "Circling around you"
                         : isometric() ? "Keeping you in the middle (the isometric angle stays)" : "The camera keeps facing you", 2500);
@@ -804,7 +804,7 @@ public final class PhotoMode {
         double horizontal = Math.sqrt(dx * dx + dz * dz);
         if (horizontal + Math.abs(dy) < 1e-3) return;
         yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
-        pitch = Math.clamp((float) -Math.toDegrees(Math.atan2(dy, horizontal)), -90f, 90f);
+        pitch = Mth.clamp((float) -Math.toDegrees(Math.atan2(dy, horizontal)), -90f, 90f);
     }
 
     private static void faceYou(Minecraft mc, float partialTicks) {
@@ -836,7 +836,7 @@ public final class PhotoMode {
         }
         float scale = projection == Projection.PERSPECTIVE ? Math.min(1f, fov / 70f) : 1f; // finer when zoomed in
         yaw += (float) (xo * 0.15 * scale);
-        pitch = Math.clamp(pitch + (float) (yo * 0.15 * scale), -90f, 90f);
+        pitch = Mth.clamp(pitch + (float) (yo * 0.15 * scale), -90f, 90f);
     }
 
     /** Degrees per mouse wheel notch, for the field of view and the tilt. */

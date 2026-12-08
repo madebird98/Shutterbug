@@ -34,7 +34,7 @@ public class MinecraftPhotoMixin {
         }
         // used up now, so they don't all fire at once after photo mode
         KeyMapping[] keys = {o.keyTogglePerspective, o.keySmoothCamera, o.keyInventory, o.keyAdvancements,
-                o.keyQuickActions, o.keySwapOffhand, o.keyDrop, o.keyChat, o.keyCommand,
+                o.keyQuickActions, o.keySwapOffhand, o.keyDrop, o.keyChat, o.keyCommand, o.keySocialInteractions,
                 o.keyFriends, o.keyAttack, o.keyUse, o.keyPickItem, o.keySpectatorOutlines, o.keySpectatorHotbar,
                 o.keySaveHotbarActivator, o.keyLoadHotbarActivator};
         for (KeyMapping k : keys) {

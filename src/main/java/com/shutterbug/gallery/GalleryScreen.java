@@ -963,11 +963,9 @@ public class GalleryScreen extends Screen {
     // ================================================================== rendering
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        int mouseX = g.mouseX(), mouseY = g.mouseY(); // 26.4: the mouse and frame time come from the graphics
-        float delta = g.partialTicks();
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         pollScan();
-        super.extractRenderState(g);
+        super.extractRenderState(g, mouseX, mouseY, delta);
 
         // panels (never overlap a widget)
         GalleryCompat.fill(g, 0, gridY, this.width, gridY + gridH, 0xB0000000);

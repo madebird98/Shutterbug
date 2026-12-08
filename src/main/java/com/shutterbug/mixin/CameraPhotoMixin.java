@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * Photo mode's camera. Everything here wraps calls inside Camera.update (or runs at the end of a method), so it
  * layers on top of other camera mods instead of replacing their changes: for example Freelook injects
  * into alignWithEntity, Tweakeroo wraps calculateFov, Debugify modifies setupPerspective's arguments and Sodium
- * changes how the culling frustum is made. Outside photo mode every wrapper just calls through.
+ * changes createProjectionMatrixForCulling. Outside photo mode every wrapper just calls through.
  */
 @Mixin(Camera.class)
 public abstract class CameraPhotoMixin {
@@ -74,11 +74,10 @@ public abstract class CameraPhotoMixin {
         return original.call(camera, partialTicks);
     }
 
-    @WrapOperation(method = "createCullFrustum", at = @At(value = "INVOKE",
-            target = "Lorg/joml/Matrix4f;perspective(FFFFZ)Lorg/joml/Matrix4f;"))
-    private Matrix4f shutterbug$orthoCulling(Matrix4f matrix, float fovy, float aspect, float zNear, float zFar,
-                                             boolean zZeroToOne, Operation<Matrix4f> original) {
-        if (!shutterbug$ortho()) return original.call(matrix, fovy, aspect, zNear, zFar, zZeroToOne);
+    @WrapOperation(method = "update", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/Camera;createProjectionMatrixForCulling()Lorg/joml/Matrix4f;"))
+    private Matrix4f shutterbug$orthoCulling(Camera camera, Operation<Matrix4f> original) {
+        if (!shutterbug$ortho()) return original.call(camera);
         var window = Minecraft.getInstance().getWindow();
         float w = PhotoMode.orthoWidth();
         float h = w * window.getHeight() / Math.max(1f, window.getWidth());

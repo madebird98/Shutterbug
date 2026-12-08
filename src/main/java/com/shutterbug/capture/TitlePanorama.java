@@ -4,7 +4,7 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.shutterbug.ModConfig;
 import com.shutterbug.Shutterbug;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.CubemapTextureProvider;
+import net.minecraft.client.renderer.texture.CubeMapTexture;
 import net.minecraft.client.renderer.texture.TextureContents;
 import net.minecraft.resources.Identifier;
 import org.lwjgl.system.MemoryUtil;
@@ -57,10 +57,7 @@ public final class TitlePanorama {
         cfg.save();
         cache = new SoftReference<>(null);
         // load the background again: the mixin now answers with the new faces (or lets the game's through)
-        mc.getTextureManager().registerProvider(LOCATION, new CubemapTextureProvider());
-        // and load it now: loading it when it is first drawn would upload it in the middle of drawing, which 26.4
-        // does not allow
-        mc.getTextureManager().getTexture(LOCATION);
+        mc.getTextureManager().registerAndLoad(LOCATION, new CubeMapTexture(LOCATION));
     }
 
     /** One face of the chosen panorama for the game's texture loader, or null to load the game's own. */

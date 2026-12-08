@@ -65,7 +65,7 @@ public final class ShutterSound {
         try {
             var sounds = Minecraft.getInstance().getSoundManager();
             for (Part p : choice.parts) {
-                var sound = SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(p.event()), p.pitch(), p.volume());
+                var sound = SimpleSoundInstance.forUI(p.event(), p.pitch(), p.volume());
                 if (p.delay() > 0) {
                     sounds.playDelayed(sound, p.delay());
                 } else {

@@ -76,7 +76,7 @@ public final class ScreenshotPreview {
             texW = image.getWidth();
             texH = image.getHeight();
             Identifier id = GalleryCompat.id("preview/" + TEXTURE_COUNTER.incrementAndGet());
-            GalleryCompat.registerTexture(id, image, !MetadataIndex.pixelShot(file));
+            GalleryCompat.registerTexture(id, image, true);
             texture = id;
             caption = file.getFileName().toString();
             shownAt = System.currentTimeMillis();

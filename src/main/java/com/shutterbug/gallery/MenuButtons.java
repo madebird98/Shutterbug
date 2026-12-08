@@ -135,7 +135,7 @@ public final class MenuButtons {
     /** Would a SIZE x SIZE button at (x, y) touch any existing widget (with a 2px gap)? */
     private static boolean overlapsAny(List<AbstractWidget> widgets, int x, int y) {
         for (AbstractWidget w : widgets) {
-            if (!w.isVisible()) continue;
+            if (!w.visible) continue;
             boolean apartX = x + SIZE + 2 <= w.getX() || w.getX() + w.getWidth() + 2 <= x;
             boolean apartY = y + SIZE + 2 <= w.getY() || w.getY() + w.getHeight() + 2 <= y;
             if (!apartX && !apartY) return true;

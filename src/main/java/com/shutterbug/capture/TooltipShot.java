@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.shutterbug.Shutterbug;
 import com.shutterbug.gallery.GalleryCompat;
 import com.shutterbug.gallery.ScreenshotActions;
+import com.shutterbug.mixin.AbstractContainerScreenAccessor;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -64,23 +65,9 @@ public final class TooltipShot {
         behind = null;
         itemName = null;
         if (screen instanceof AbstractContainerScreen<?> container) {
-            Slot slot = hoveredSlot(container);
+            Slot slot = ((AbstractContainerScreenAccessor) container).shutterbug$hoveredSlot();
             if (slot != null && slot.hasItem()) itemName = slot.getItem().getHoverName().getString();
         }
-    }
-
-    /** The slot under the mouse: inventories are made of slot widgets, the hovered one is it. */
-    private static Slot hoveredSlot(net.minecraft.client.gui.components.events.ContainerEventHandler parent) {
-        for (var child : parent.children()) {
-            if (child instanceof net.minecraft.client.gui.components.inventory.SlotWidget slot && slot.isHovered()) {
-                return slot.slot();
-            }
-            if (child instanceof net.minecraft.client.gui.components.events.ContainerEventHandler inner) {
-                Slot found = hoveredSlot(inner);
-                if (found != null) return found;
-            }
-        }
-        return null;
     }
 
     /** A frame's deferred elements start (TooltipDrawMixin): the box is measured anew. */

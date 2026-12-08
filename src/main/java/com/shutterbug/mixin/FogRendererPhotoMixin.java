@@ -25,7 +25,7 @@ public class FogRendererPhotoMixin {
     @Inject(method = "setupFog", at = @At(value = "FIELD", opcode = Opcodes.PUTFIELD, shift = At.Shift.AFTER,
             target = "Lnet/minecraft/client/renderer/fog/FogData;renderDistanceEnd:F"))
     private void shutterbug$noFog(Camera camera, int renderDistanceInChunks, DeltaTracker deltaTracker,
-                                     float darkenWorldAmount, ClientLevel level, boolean flag, CallbackInfoReturnable<FogData> cir,
+                                     float darkenWorldAmount, ClientLevel level, CallbackInfoReturnable<FogData> cir,
                                      @Local FogData fog) {
         if (PhotoMode.hidesFog()) shutterbug$clear(fog);
     }

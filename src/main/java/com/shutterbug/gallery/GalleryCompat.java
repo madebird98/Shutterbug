@@ -7,7 +7,9 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 import com.mojang.blaze3d.platform.InputConstants;
 
@@ -104,7 +106,7 @@ public final class GalleryCompat {
 
     /** Draws the whole texture scaled into a w*h rectangle at x,y. */
     public static void blit(GuiGraphicsExtractor g, Identifier tex, int x, int y, int w, int h, int texW, int texH) {
-        g.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, tex, x, y, 0, 0, w, h, texW, texH, texW, texH);
+        g.blit(RenderPipelines.GUI_TEXTURED, tex, x, y, 0, 0, w, h, texW, texH, texW, texH);
     }
 
     /** Starts a new draw layer, so everything after this is drawn on top of everything before it. */
@@ -131,48 +133,27 @@ public final class GalleryCompat {
         return Identifier.fromNamespaceAndPath(NAMESPACE, path);
     }
 
-    /** Pictures the mod put on the graphics card, by name, to free when they are released. */
-    private static final java.util.Map<Identifier, AutoCloseable> OWNED = new java.util.HashMap<>();
-
-    /**
-     * How a picture is drawn at another size. smooth: blended when shown smaller (no jagged, skipped pixels in a
-     * picture fitted to the screen) but sharp, distinct pixels when zoomed in past 100%. Not smooth: sharp pixels
-     * both ways (thumbnails, and chat and tooltip shots, which are pixel text).
-     */
-    private static com.mojang.renderpearl.api.textures.GpuSampler sampler(boolean smooth) {
-        var edge = com.mojang.renderpearl.api.textures.AddressMode.CLAMP_TO_EDGE;
-        var linear = com.mojang.renderpearl.api.textures.FilterMode.LINEAR;
-        var nearest = com.mojang.renderpearl.api.textures.FilterMode.NEAREST;
-        return com.mojang.blaze3d.systems.RenderSystem.getSamplerCache()
-                .getSampler(edge, edge, smooth ? linear : nearest, nearest, false);
-    }
-
-    /** Shows resources under id (the texture manager does not free them: OWNED does, on release). */
-    private static void register(Identifier id, net.minecraft.client.renderer.texture.TextureResources resources, AutoCloseable owner) {
-        AutoCloseable old = OWNED.put(id, owner);
-        Minecraft.getInstance().getTextureManager().registerProvider(id,
-                new net.minecraft.client.renderer.texture.ExternalTextureProvider(resources));
-        closeQuietly(old);
-    }
-
-    /** Takes ownership of the image (it is closed once it is on the graphics card). Must be called on the main thread. */
+    /** Takes ownership of the image. Must be called on the main thread. */
     public static void registerTexture(Identifier id, NativeImage image, boolean smooth) {
-        try (image) {
-            var resources = net.minecraft.client.renderer.texture.TextureResources.from2dImage(id::toString, image, sampler(smooth));
-            register(id, resources, resources::close);
+        DynamicTexture texture = new DynamicTexture(id::toString, image);
+        if (smooth) {
+            setLinearFilter(texture);
         }
+        Minecraft.getInstance().getTextureManager().register(id, texture);
     }
 
-    /** Like {@link #registerTexture} but keeps the image, for pictures that change and get uploaded again. */
-    public static GuiTexture registerDynamicTexture(Identifier id, NativeImage image, boolean smooth) {
-        var resources = net.minecraft.client.renderer.texture.TextureResources.from2dImage(id::toString, image, sampler(smooth));
-        GuiTexture texture = new GuiTexture(id, image, resources);
-        register(id, resources, texture::close);
+    /** Like {@link #registerTexture} but returns the texture, for images that change and get re-uploaded. */
+    public static DynamicTexture registerDynamicTexture(Identifier id, NativeImage image, boolean smooth) {
+        DynamicTexture texture = new DynamicTexture(id::toString, image);
+        if (smooth) {
+            setLinearFilter(texture);
+        }
+        Minecraft.getInstance().getTextureManager().register(id, texture);
         return texture;
     }
 
-    /** Sends the texture's pixels to the GPU again. Main thread only. */
-    public static void upload(GuiTexture texture) {
+    /** Sends the texture's NativeImage to the GPU again. Main thread only. */
+    public static void upload(DynamicTexture texture) {
         texture.upload();
     }
 
@@ -198,16 +179,16 @@ public final class GalleryCompat {
     public static void releaseTexture(Identifier id) {
         if (id != null) {
             Minecraft.getInstance().getTextureManager().release(id);
-            closeQuietly(OWNED.remove(id));
         }
     }
 
-    private static void closeQuietly(AutoCloseable c) {
-        if (c == null) return;
+    /** Best effort: smooth scaling for the full-size viewer. Silently skipped if the method moved. */
+    private static void setLinearFilter(AbstractTexture texture) {
         try {
-            c.close();
-        } catch (Exception ignored) {
-            // already gone
+            Method m = AbstractTexture.class.getMethod("setFilter", boolean.class, boolean.class);
+            m.invoke(texture, true, false);
+        } catch (Throwable ignored) {
+            // nearest-neighbour scaling still works, it just looks harder-edged
         }
     }
 }

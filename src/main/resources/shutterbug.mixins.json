@@ -34,7 +34,7 @@
 		"ChatFrameMixin",
 		"TooltipDrawMixin",
 		"TooltipBoundsMixin",
-		"OptionsPhotoMixin",
+		"AbstractContainerScreenAccessor",
 		"GuiRendererCaptureMixin",
 		"GuiRenderStateCaptureMixin",
 		"GuiGraphicsExtractorAccessor"

@@ -414,16 +414,12 @@ public class PhotoModeScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g) {
-        int mouseX = g.mouseX(), mouseY = g.mouseY(); // 26.4: the mouse and frame time come from the graphics
-        float delta = g.partialTicks();
+    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         // no blur or darkening: the shot stays visible
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        int mouseX = g.mouseX(), mouseY = g.mouseY(); // 26.4: the mouse and frame time come from the graphics
-        float delta = g.partialTicks();
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         PhotoMode.renderGrid(g); // under the panel, so the framing can be judged while changing settings
         GalleryCompat.nextLayer(g);
         if (worldTimeButton != null) worldTimeButton.active = PhotoMode.timeOfDay() >= 0; // a drag sets it too
@@ -433,7 +429,7 @@ public class PhotoModeScreen extends Screen {
             GalleryCompat.fill(g, rightX - 6, 4, this.width - 4, rightBottom + 2, 0xA0000000);
             GalleryCompat.text(g, this.font, "§6Scene and Capture", rightX, 12, 0xFFFFFFFF, true);
         }
-        super.extractRenderState(g);
+        super.extractRenderState(g, mouseX, mouseY, delta);
 
         // the controls, bottom left, where photo mode shows them too (without the title), and any message
         List<String> all = PhotoMode.controlLines();

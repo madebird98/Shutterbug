@@ -65,7 +65,7 @@ public class CompareScreen extends Screen {
                 w[i] = img.getWidth();
                 h[i] = img.getHeight();
                 Identifier id = GalleryCompat.id("compare/" + COUNTER.incrementAndGet());
-                GalleryCompat.registerTexture(id, img, !MetadataIndex.pixelShot(e));
+                GalleryCompat.registerTexture(id, img, true);
                 textures[i] = id;
             });
         });
@@ -97,10 +97,8 @@ public class CompareScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        int mouseX = g.mouseX(), mouseY = g.mouseY(); // 26.4: the mouse and frame time come from the graphics
-        float delta = g.partialTicks();
-        super.extractRenderState(g);
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
+        super.extractRenderState(g, mouseX, mouseY, delta);
         int bx = PAD, by = TOP, bw = this.width - 2 * PAD, bh = this.height - TOP - BOTTOM;
         GalleryCompat.fill(g, 0, by - 2, this.width, by + bh + 2, 0xFF0B0B0B);
         GalleryCompat.centeredText(g, this.font, this.title.getString(), this.width / 2, 8, 0xFFFFFFFF, true);

@@ -5,6 +5,7 @@ import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 
 import java.util.List;
@@ -51,7 +52,7 @@ final class ColorPicker {
     private Drag drag = Drag.NONE;
 
     private Identifier wheelId;
-    private GuiTexture wheelTexture;
+    private DynamicTexture wheelTexture;
     private float wheelVal = -1;
 
     ColorPicker(int rgb, List<Integer> recent, IntConsumer onChange) {

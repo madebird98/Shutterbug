@@ -20,7 +20,7 @@ public class TooltipDrawMixin {
     private net.minecraft.client.renderer.state.gui.GuiRenderState guiRenderState;
 
     @Inject(method = "extractDeferredElements", at = @At("HEAD"))
-    private void shutterbug$tooltipFrame(CallbackInfo ci) {
+    private void shutterbug$tooltipFrame(int mouseX, int mouseY, float a, CallbackInfo ci) {
         TooltipShot.frameStart();
     }
 

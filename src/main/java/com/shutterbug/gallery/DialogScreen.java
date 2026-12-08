@@ -140,10 +140,8 @@ public final class DialogScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics) {
-        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); // 26.4: the mouse and frame time come from the graphics
-        float delta = graphics.partialTicks();
-        super.extractRenderState(graphics);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+        super.extractRenderState(graphics, mouseX, mouseY, delta);
         int cx = this.width / 2;
         GalleryCompat.centeredText(graphics, this.font, heading, cx, headingY, 0xFFFFFFFF, true);
         for (int i = 0; i < lines.size(); i++) {

@@ -194,10 +194,8 @@ public class MetadataSettingsScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        int mouseX = g.mouseX(), mouseY = g.mouseY(); // 26.4: the mouse and frame time come from the graphics
-        float delta = g.partialTicks();
-        super.extractRenderState(g);
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
+        super.extractRenderState(g, mouseX, mouseY, delta);
         int cx = this.width / 2;
         GalleryCompat.centeredText(g, this.font, Fmt.ellipsize(this.font, this.title.getString(), this.width - 20),
                 cx, 10, 0xFFFFFFFF, true);

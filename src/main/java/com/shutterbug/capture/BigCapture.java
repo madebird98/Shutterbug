@@ -216,9 +216,7 @@ public final class BigCapture {
             var device = RenderSystem.getDevice();
             var buffer = device.createBuffer(() -> "Shutterbug region", 9, (long) cw * ch * block);
             // the texture's rows go bottom to top: the region starts height - y1 rows up
-            device.createCommandEncoder().copyTextureToBuffer(texture, buffer, 0L, 0, x0, height - y1, cw, ch);
-            // read once the graphics card has done the copy
-            RenderSystem.queueFencedTask(() -> {
+            device.createCommandEncoder().copyTextureToBuffer(texture, buffer, 0L, () -> {
                 int[] px = null;
                 try (var read = buffer.map(true, false)) {
                     var data = read.data();
@@ -239,7 +237,7 @@ public final class BigCapture {
                     if (destroy) target.destroyBuffers();
                 }
                 done.accept(px);
-            });
+            }, 0, x0, height - y1, cw, ch);
         } catch (Throwable t) {
             LOG.warn("Could not read part of the picture", t);
             if (destroy) target.destroyBuffers();

@@ -3,6 +3,7 @@ package com.shutterbug.gallery;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 import org.lwjgl.system.MemoryUtil;
 
@@ -30,7 +31,7 @@ final class PanoramaView {
     private float fov = DEFAULT_FOV;
 
     private Identifier textureId;
-    private GuiTexture texture;
+    private DynamicTexture texture;
     private NativeImage image;
     private int[] pixels;
     private int vw;

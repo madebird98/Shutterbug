@@ -16,17 +16,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(ChatComponent.class)
 public class ChatFrameMixin {
-    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;ILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V",
+    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;IIILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V",
             at = @At("HEAD"))
-    private void shutterbug$chatFrame(GuiGraphicsExtractor graphics, Font font, int ticks,
+    private void shutterbug$chatFrame(GuiGraphicsExtractor graphics, Font font, int ticks, int mouseX, int mouseY,
                                          ChatComponent.DisplayMode displayMode, boolean changeCursorOnInsertions,
                                          CallbackInfo ci) {
         if (displayMode.foreground) ChatShot.frameStart(graphics, ((GuiGraphicsExtractorAccessor) graphics).shutterbug$guiRenderState());
     }
 
-    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;ILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V",
+    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;IIILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V",
             at = @At("TAIL"))
-    private void shutterbug$chatDrawn(GuiGraphicsExtractor graphics, Font font, int ticks,
+    private void shutterbug$chatDrawn(GuiGraphicsExtractor graphics, Font font, int ticks, int mouseX, int mouseY,
                                       ChatComponent.DisplayMode displayMode, boolean changeCursorOnInsertions,
                                       CallbackInfo ci) {
         ChatShot.frameEnd(graphics, ((GuiGraphicsExtractorAccessor) graphics).shutterbug$guiRenderState());

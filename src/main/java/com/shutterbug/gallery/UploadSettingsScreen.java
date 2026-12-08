@@ -370,10 +370,8 @@ public class UploadSettingsScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        int mouseX = g.mouseX(), mouseY = g.mouseY(); // 26.4: the mouse and frame time come from the graphics
-        float delta = g.partialTicks();
-        super.extractRenderState(g);
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
+        super.extractRenderState(g, mouseX, mouseY, delta);
         int cx = this.width / 2;
         int maxW = this.width - 20;
         GalleryCompat.centeredText(g, this.font, this.title.getString(), cx, 10, 0xFFFFFFFF, true);

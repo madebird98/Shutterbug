@@ -1,20 +1,20 @@
 # Shutterbug
 
-A client-only Fabric mod for Minecraft 26.4 that turns screenshots into a full toolkit: a gallery, viewer and editor,
+A client-only Fabric mod for Minecraft 26.3 that turns screenshots into a full toolkit: a gallery, viewer and editor,
 uploads, high-res screenshots and 360° panoramas, automatic screenshots, and a photo mode with a free camera.
 Nothing is needed on the server, so it works in singleplayer and on any server.
 
 ## Requirements
 
-- Minecraft 26.4 (a build for 26.3 is kept as well)
-- Fabric Loader 0.20.1 or newer
+- Minecraft 26.3
+- Fabric Loader 0.19.5 or newer
 - [Fabric API](https://modrinth.com/mod/fabric-api)
 - Java 25
 - Optional: [Mod Menu](https://modrinth.com/mod/modmenu), for a config button in the mod list
 
 ## Installing
 
-Put the mod's jar and Fabric API into the `mods` folder of your Fabric 26.4 instance. The settings open from the
+Put the mod's jar and Fabric API into the `mods` folder of your Fabric 26.3 instance. The settings open from the
 gallery's Settings button, Mod Menu's config button, or `/shutterbug config`.
 
 ## Features

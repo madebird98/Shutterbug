@@ -193,21 +193,17 @@ public class PhotoSceneScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g) {
-        int mouseX = g.mouseX(), mouseY = g.mouseY(); // 26.4: the mouse and frame time come from the graphics
-        float delta = g.partialTicks();
+    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         // the view stays visible, so each change shows right away
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        int mouseX = g.mouseX(), mouseY = g.mouseY(); // 26.4: the mouse and frame time come from the graphics
-        float delta = g.partialTicks();
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         int w = Math.min(W, this.width - 20);
         if (gameBrightness != null) gameBrightness.active = cfg().photoBrightness >= 0; // a drag sets it too
         GalleryCompat.fill(g, boxX - 6, boxTop - 6, boxX + w + 6, boxBottom + 2, 0xA0000000);
         GalleryCompat.centeredText(g, this.font, "§6" + this.title.getString(), this.width / 2, boxTop, 0xFFFFFFFF, true);
         GalleryCompat.text(g, this.font, "§7Leave out of the picture", boxX + 2, entitiesHeadingY, 0xFFFFFFFF, false);
-        super.extractRenderState(g);
+        super.extractRenderState(g, mouseX, mouseY, delta);
     }
 }

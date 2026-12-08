@@ -71,22 +71,6 @@ public final class MetadataIndex {
     }
 
     /** The entry's kind from what is known so far (its folder, until its details are read). */
-    /** Chat and tooltip shots: pixel text, always shown with sharp pixels. */
-    public static boolean pixelShot(ScreenshotEntry e) {
-        if (e == null) return false;
-        Kind kind = kindOf(e);
-        return kind == Kind.CHAT || kind == Kind.TOOLTIP;
-    }
-
-    /** The same for a file only known by its path (the preview, the editor): by the folder chat and tooltip shots go in. */
-    public static boolean pixelShot(java.nio.file.Path file) {
-        java.nio.file.Path dir = file != null ? file.getParent() : null;
-        if (dir == null || dir.getFileName() == null) return false;
-        String name = dir.getFileName().toString();
-        return name.equalsIgnoreCase(com.shutterbug.capture.BigCapture.CHAT_DIR)
-                || name.equalsIgnoreCase(com.shutterbug.capture.BigCapture.TOOLTIPS_DIR);
-    }
-
     public static Kind kindOf(ScreenshotEntry e) {
         Info info = CACHE.get(e.key);
         return info != null ? info.kind : kindFromFolder(e, null);

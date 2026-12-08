@@ -194,11 +194,11 @@ public class ViewerScreen extends Screen {
                         "Copy a command that takes you to where this screenshot was taken, facing the same way "
                                 + "(needs cheats or operator)"))
                 .bounds(8, 0, 70, 20).build());
-        tpButton.setVisible(false);
+        tpButton.visible = false;
         titleButton = this.addRenderableWidget(Button.builder(Component.empty(), b -> toggleTitleScreen())
                 .tooltip(Tips.of("Use this panorama as the background of the title screen"))
                 .bounds(PAD, 2, 96, 20).build());
-        titleButton.setVisible(false);
+        titleButton.visible = false;
         starButton = this.addRenderableWidget(Button.builder(Component.literal("\u2606"), b -> toggleFavorite())
                 .tooltip(Tips.of("Favorite (S)"))
                 .bounds(this.width - PAD - 20 - 3 - 44 - 3 - 20, 2, 20, 20).build());
@@ -359,10 +359,7 @@ public class ViewerScreen extends Screen {
             imgW = image.getWidth();
             imgH = image.getHeight();
             Identifier id = GalleryCompat.id("viewer/" + TEXTURE_COUNTER.incrementAndGet());
-            boolean crisp = MetadataIndex.pixelShot(current())
-                    || String.valueOf(meta != null ? meta.get(com.shutterbug.metadata.ScreenshotMetadata.SCREENSHOT_TYPE) : null)
-                    .matches("Chat|Tooltip.*");
-            GalleryCompat.registerTexture(id, image, !crisp);
+            GalleryCompat.registerTexture(id, image, true);
             fullTexture = id;
             if (panoPixels != null) {
                 pano = new PanoramaView(panoPixels, imgW, imgH);
@@ -641,22 +638,20 @@ public class ViewerScreen extends Screen {
     // ================================================================== rendering
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        int mouseX = g.mouseX(), mouseY = g.mouseY(); // 26.4: the mouse and frame time come from the graphics
-        float delta = g.partialTicks();
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         ScreenshotEntry shown = current();
         if (tpButton != null) {
-            tpButton.setVisible(showInfo && infoBottom > 0 && shown != null && tpCommand() != null);
+            tpButton.visible = showInfo && infoBottom > 0 && shown != null && tpCommand() != null;
             tpButton.setY(infoBottom + 4);
         }
         if (titleButton != null) {
-            titleButton.setVisible(pano != null && shown != null);
-            if (titleButton.isVisible()) {
+            titleButton.visible = pano != null && shown != null;
+            if (titleButton.visible) {
                 titleButton.setMessage(Component.literal(com.shutterbug.capture.TitlePanorama.isChosen(shown.path)
                         ? "Title screen: On" : "Title screen: Off"));
             }
         }
-        super.extractRenderState(g);
+        super.extractRenderState(g, mouseX, mouseY, delta);
 
         ScreenshotEntry entry = current();
         int top = viewTop();
@@ -704,9 +699,9 @@ public class ViewerScreen extends Screen {
         }
         if (showInfo) {
             drawInfo(g, entry, top);
-            if (tpButton != null && tpButton.isVisible()) {
+            if (tpButton != null && tpButton.visible) {
                 GalleryCompat.nextLayer(g);
-                tpButton.extractRenderState(g);
+                tpButton.extractRenderState(g, mouseX, mouseY, delta);
             }
         }
     }

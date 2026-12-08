@@ -19,6 +19,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -128,10 +129,10 @@ public class EditorScreen extends Screen {
         GalleryCompat.nextLayer(g);
         GalleryCompat.fill(g, adjustX0, adjustY0, adjustX1, adjustY1, 0xD0000000);
         GalleryCompat.outline(g, adjustX0, adjustY0, adjustX1 - adjustX0, adjustY1 - adjustY0, 0xFF404040);
-        for (net.minecraft.client.gui.components.AbstractWidget w : adjustWidgets) w.extractRenderState(g);
+        for (net.minecraft.client.gui.components.AbstractWidget w : adjustWidgets) w.extractRenderState(g, mouseX, mouseY, delta);
     }
     private NativeImage display;
-    private GuiTexture texture;
+    private DynamicTexture texture;
     private Identifier textureId;
     private List<PngText.Chunk> originalText = List.of();
     private int imgW;
@@ -275,7 +276,7 @@ public class EditorScreen extends Screen {
             canvas.flush((a, s, x0, y0, x1, y1) -> { }); // the display image already holds these pixels
             display = disp;
             textureId = GalleryCompat.id("editor/" + TEXTURE_COUNTER.incrementAndGet());
-            texture = GalleryCompat.registerDynamicTexture(textureId, disp, !MetadataIndex.pixelShot(file));
+            texture = GalleryCompat.registerDynamicTexture(textureId, disp, true);
             cropX = 0;
             cropY = 0;
             cropW = w;
@@ -1246,11 +1247,9 @@ public class EditorScreen extends Screen {
     // ================================================================== rendering
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        int mouseX = g.mouseX(), mouseY = g.mouseY(); // 26.4: the mouse and frame time come from the graphics
-        float delta = g.partialTicks();
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         updateTextInput();
-        super.extractRenderState(g);
+        super.extractRenderState(g, mouseX, mouseY, delta);
 
         if (canvas != null && texture != null) {
             if (textEdit != null && (textEdit.rgb != color || textEdit.fontSize != textSize || textEdit.textStyle != textStyle)) {
