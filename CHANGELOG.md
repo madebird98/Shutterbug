@@ -1,6 +1,8 @@
 # Changelog
 
-## 1.0
+## Unreleased
+
+## 1.0.0
 
 The first release, for Minecraft 26.4 (and 26.3, as a separate build).
 
