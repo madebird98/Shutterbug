@@ -1,6 +1,6 @@
 # Shutterbug
 
-A client-only Fabric mod for Minecraft 26.4 that turns screenshots into a full toolkit: a gallery, viewer and editor,
+A client-only Fabric mod that turns screenshots into a full toolkit: a gallery, viewer and editor,
 uploads, high-res screenshots and 360° panoramas, automatic screenshots, and a photo mode with a free camera.
 Nothing is needed on the server, so it works in singleplayer and on any server.
 
