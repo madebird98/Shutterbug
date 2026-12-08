@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "shutterbug",
+	"version": "${version}",
+	"name": "Shutterbug",
+	"description": "A screenshot gallery, viewer and editor with uploads; a photo mode with a free camera, orthographic and isometric views, orbits and frames; high-res screenshots and 360° panoramas; and automatic screenshots of advancements, deaths and events. Client-only.",
+	"license": "MIT",
+	"icon": "assets/shutterbug/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.shutterbug.Shutterbug"
+		],
+		"modmenu": [
+			"com.shutterbug.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"shutterbug.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}

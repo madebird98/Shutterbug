@@ -1,0 +1,48 @@
+{
+	"required": true,
+	"package": "com.shutterbug.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixinextras": {
+		"minVersion": "0.5.0"
+	},
+	"mixins": [],
+	"client": [
+		"ScreenshotMixin",
+		"GameRendererMixin",
+		"DeathScreenMixin",
+		"CubeMapTextureMixin",
+		"ToastManagerAccessor",
+		"GuiMixin",
+		"AdvancementToastMixin",
+		"PauseScreenMixin",
+		"TitleScreenMixin",
+		"CameraPhotoMixin",
+		"ProjectionMixin",
+		"EntityTurnMixin",
+		"ClientInputAccessor",
+		"LocalPlayerPhotoMixin",
+		"MinecraftPhotoMixin",
+		"MouseHandlerPhotoMixin",
+		"LevelExtractorPhotoMixin",
+		"LivingEntityRendererPhotoMixin",
+		"ClientClockInstanceMixin",
+		"LevelWeatherMixin",
+		"BossHealthOverlayAccessor",
+		"FogRendererPhotoMixin",
+		"LightmapPhotoMixin",
+		"ChatDrawMixin",
+		"ChatFrameMixin",
+		"TooltipDrawMixin",
+		"TooltipBoundsMixin",
+		"OptionsPhotoMixin",
+		"GuiRendererCaptureMixin",
+		"GuiRenderStateCaptureMixin",
+		"GuiGraphicsExtractorAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
